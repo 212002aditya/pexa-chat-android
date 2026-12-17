@@ -1,0 +1,54 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Chat Bubble Outline -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00E5C3"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M54,12
+            C31,12 13,29 13,51
+            C13,65 19,76 30,83
+            L25,96
+            L44,88
+            C47,89 51,90 54,90
+            C77,90 95,73 95,51
+            C95,29 77,12 54,12 Z" />
+
+    <!-- Letter P -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00FFC2"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M40,72
+            L40,35
+            C40,29 47,27 55,27
+            C68,27 73,34 73,43
+            C73,53 65,58 55,58
+            L40,58" />
+
+    <!-- Three Chat Dots -->
+    <path
+        android:fillColor="#7CFFB2"
+        android:pathData="M49,75 A3.5,3.5 0,1 0,56 75 A3.5,3.5 0,1 0,49 75" />
+
+    <path
+        android:fillColor="#7CFFB2"
+        android:pathData="M61,75 A3.5,3.5 0,1 0,68 75 A3.5,3.5 0,1 0,61 75" />
+
+    <path
+        android:fillColor="#7CFFB2"
+        android:pathData="M73,75 A3.5,3.5 0,1 0,80 75 A3.5,3.5 0,1 0,73 75" />
+
+</vector>

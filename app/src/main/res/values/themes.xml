@@ -1,28 +1,13 @@
-
+ 
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <style name="Theme.PexaChat" parent="Theme.Material3.DayNight.NoActionBar">
-
-        <!-- Pexa Brand -->
         <item name="colorPrimary">@color/pexa_primary</item>
-        <item name="colorOnPrimary">#080D12</item>
         <item name="colorSecondary">@color/pexa_accent</item>
-        <item name="colorOnSecondary">#080D12</item>
-
-        <!-- Background -->
         <item name="android:windowBackground">@color/pexa_background</item>
-        <item name="android:colorAccent">@color/pexa_primary</item>
-
-        <!-- System Bars -->
         <item name="android:statusBarColor">@color/pexa_background</item>
         <item name="android:navigationBarColor">@color/pexa_background</item>
         <item name="android:windowLightStatusBar">false</item>
-
-        <!-- UI -->
         <item name="android:fontFamily">sans</item>
-        <item name="android:windowActionModeOverlay">true</item>
-
     </style>
-
 </resources>

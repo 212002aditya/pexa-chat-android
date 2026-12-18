@@ -1,7 +1,6 @@
 
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <string name="app_name">Pexa Chat</string>
     <string name="app_tagline">Connect. Chat. Share.</string>
 
@@ -31,5 +30,4 @@
     <string name="online">Online</string>
     <string name="offline">Offline</string>
     <string name="typing">Typing...</string>
-
 </resources>

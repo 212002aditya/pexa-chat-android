@@ -3,6 +3,7 @@ package com.pexa.chat
 
 import android.app.Activity
 import android.os.Bundle
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.view.Gravity
@@ -56,7 +57,6 @@ class MainActivity : Activity() {
     }
 
     private fun showAuthScreen() {
-
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
@@ -181,11 +181,11 @@ class MainActivity : Activity() {
     }
 
     private fun submitAuth() {
-
         if (isLoading) return
 
         val username = usernameInput.text.toString().trim()
         val password = passwordInput.text.toString()
+        val registering = isRegister
 
         if (!Regex("^[a-zA-Z0-9_]{3,20}$").matches(username)) {
             statusText.text =
@@ -199,7 +199,7 @@ class MainActivity : Activity() {
             return
         }
 
-        val endpoint = if (isRegister) {
+        val endpoint = if (registering) {
             "/register"
         } else {
             "/login"
@@ -244,21 +244,18 @@ class MainActivity : Activity() {
                         JSONObject()
                     }
 
-                    if (isRegister && code == 201) {
-                        statusText.text =
-                            "Account created successfully. Please login."
-
+                    if (registering && code == 201) {
                         isRegister = false
                         updateAuthMode()
                         usernameInput.setText(username)
                         statusText.text =
                             "Registration successful. Now login."
-                    } else if (!isRegister && code == 200) {
 
+                    } else if (!registering && code == 200) {
                         val token = result.optString("token", "")
                         val userId = result.optInt("user_id", -1)
 
-                        if (token.isNotEmpty()) {
+                        if (token.isNotEmpty() && userId > 0) {
                             getSharedPreferences(
                                 "pexa_auth",
                                 MODE_PRIVATE
@@ -268,18 +265,17 @@ class MainActivity : Activity() {
                                 .putString("username", username)
                                 .apply()
 
-                            showHomeScreen(username)
+                            openChatList()
                         } else {
                             statusText.text =
-                                "Login response did not contain a token."
+                                "Login response missing token or user ID."
                         }
 
                     } else {
-                        statusText.text =
-                            result.optString(
-                                "error",
-                                "Request failed. Code: $code"
-                            )
+                        statusText.text = result.optString(
+                            "error",
+                            "Request failed. Code: $code"
+                        )
                     }
                 }
 
@@ -289,7 +285,6 @@ class MainActivity : Activity() {
     }
 
     private fun validateToken(token: String) {
-
         val json = JSONObject().apply {
             put("token", token)
         }
@@ -319,9 +314,37 @@ class MainActivity : Activity() {
 
                 runOnUiThread {
                     if (valid) {
-                        val result = JSONObject(responseText)
-                        val username = result.optString("username", "User")
-                        showHomeScreen(username)
+                        val result = try {
+                            JSONObject(responseText)
+                        } catch (e: Exception) {
+                            JSONObject()
+                        }
+
+                        val username = result.optString(
+                            "username",
+                            getSharedPreferences(
+                                "pexa_auth",
+                                MODE_PRIVATE
+                            ).getString("username", "User") ?: "User"
+                        )
+
+                        val userId = result.optInt("user_id", -1)
+
+                        val prefs = getSharedPreferences(
+                            "pexa_auth",
+                            MODE_PRIVATE
+                        )
+
+                        val editor = prefs.edit()
+                            .putString("username", username)
+
+                        if (userId > 0) {
+                            editor.putInt("user_id", userId)
+                        }
+
+                        editor.apply()
+
+                        openChatList()
                     } else {
                         getSharedPreferences(
                             "pexa_auth",
@@ -337,64 +360,16 @@ class MainActivity : Activity() {
         })
     }
 
-    private fun showHomeScreen(username: String) {
-
-        val layout = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(dp(24), dp(24), dp(24), dp(24))
-            setBackgroundColor(backgroundColor)
-        }
-
-        val title = TextView(this).apply {
-            text = "Pexa Chat"
-            textSize = 30f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(accentColor)
-            gravity = Gravity.CENTER
-        }
-
-        val welcome = TextView(this).apply {
-            text = "Welcome, $username"
-            textSize = 20f
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
-        }
-
-        val info = TextView(this).apply {
-            text = "You are logged in successfully."
-            textSize = 14f
-            setTextColor(Color.LTGRAY)
-            gravity = Gravity.CENTER
-        }
-
-        val logout = Button(this).apply {
-            text = "Logout"
-            isAllCaps = false
-            setOnClickListener {
-                getSharedPreferences(
-                    "pexa_auth",
-                    MODE_PRIVATE
-                ).edit().clear().apply()
-
-                showAuthScreen()
-            }
-        }
-
-        layout.addView(title, matchWrap())
-        addSpace(layout, 20)
-        layout.addView(welcome, matchWrap())
-        addSpace(layout, 8)
-        layout.addView(info, matchWrap())
-        addSpace(layout, 30)
-        layout.addView(logout, matchWidth())
-
-        setContentView(layout)
+    private fun openChatList() {
+        val intent = Intent(this, ChatListActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 
     private fun setLoading(loading: Boolean) {
         isLoading = loading
         actionButton.isEnabled = !loading
+
         actionButton.text = if (loading) {
             "Please wait..."
         } else if (isRegister) {

@@ -1,6 +1,4 @@
- <?xml version="1.0" encoding="utf-8"?>
-<resources>
-
+ <resources>
     <style name="Theme.PexaChat" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/pexa_primary</item>
         <item name="colorSecondary">@color/pexa_accent</item>
@@ -9,5 +7,4 @@
         <item name="android:navigationBarColor">@color/pexa_background</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
-
 </resources>

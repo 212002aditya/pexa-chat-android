@@ -4,26 +4,80 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:minHeight="76dp"
     android:paddingStart="12dp"
     android:paddingEnd="12dp"
-    android:paddingTop="5dp"
-    android:paddingBottom="5dp">
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
 
     <TextView
-        android:id="@+id/tvMessage"
+        android:id="@+id/txtAvatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_message_sent"
+        android:gravity="center"
+        android:text="P"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@+id/txtChatName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:text="Chat name"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/txtAvatar"
+        app:layout_constraintEnd_toStartOf="@id/txtChatTime"
+        app:layout_constraintTop_toTopOf="@id/txtAvatar" />
+
+    <TextView
+        android:id="@+id/txtLastMessage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="8dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:text="Tap to open conversation"
+        android:textColor="#AAB5BE"
+        android:textSize="13sp"
+        app:layout_constraintStart_toEndOf="@id/txtAvatar"
+        app:layout_constraintEnd_toStartOf="@id/txtUnreadCount"
+        app:layout_constraintTop_toBottomOf="@id/txtChatName"
+        app:layout_constraintBottom_toBottomOf="@id/txtAvatar" />
+
+    <TextView
+        android:id="@+id/txtChatTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:maxWidth="300dp"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:text="Message"
-        android:textColor="#FFFFFF"
-        android:textSize="15sp"
-        android:background="@drawable/bg_message_sent"
+        android:text=""
+        android:textColor="#8B98A3"
+        android:textSize="11sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
+        app:layout_constraintTop_toTopOf="@id/txtChatName" />
+
+    <TextView
+        android:id="@+id/txtUnreadCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="2dp"
+        android:text=""
+        android:textColor="#41BEA5"
+        android:textSize="11sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/txtLastMessage" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
